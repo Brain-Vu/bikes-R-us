@@ -8,6 +8,76 @@ db_user = "ll_bvu1"
 db_pass = "YCN+vfj4/vTS1IMv"
 db_name = "ll_bvu1"
 
+def drop_tables():
+    # The try, except, finally block in Python is all about handling errors safely and making sure resources are cleaned up
+    try:
+        # Connect to MySQL
+        connection = mysql.connector.connect(
+            host=db_host,
+            user=db_user,
+            password=db_pass,
+            database=db_name
+        )
+
+        if connection.is_connected():
+            print("Connected to MySQL")
+            # In Python’s MySQL libraries (like mysql-connector-python), a cursor is essentially your tool for interacting with the database
+            cursor = connection.cursor()
+            
+            ## Drop tables if exists
+            drop_table_query1 = """
+            DROP TABLE IF EXISTS USER
+            """
+            drop_table_query2 = """
+            DROP TABLE IF EXISTS GROUP_X
+            """
+
+            drop_table_query3 = """
+            DROP TABLE IF EXISTS MEMBER_LIST
+            """
+            
+            drop_table_query4 = """
+            DROP TABLE IF EXISTS POST
+            """
+
+            drop_table_query5 = """
+            DROP TABLE IF EXISTS CREATION
+            """
+            
+            drop_table_query6 = """
+            DROP TABLE IF EXISTS BIKE_PART
+            """
+                
+            drop_table_query7 = """
+            DROP TABLE IF EXISTS STEERING_PART
+            """
+                
+            drop_table_query8 = """
+            DROP TABLE IF EXISTS TIRE_PART
+            """
+                
+            drop_table_query9 = """
+            DROP TABLE IF EXISTS BIKE_CONTENTS
+            """
+                    
+            cursor.execute(drop_table_query9)
+            cursor.execute(drop_table_query8)
+            cursor.execute(drop_table_query7)
+            cursor.execute(drop_table_query6)
+            cursor.execute(drop_table_query5)
+            cursor.execute(drop_table_query4)
+            cursor.execute(drop_table_query3)
+            cursor.execute(drop_table_query2)
+            cursor.execute(drop_table_query1)
+    except Error as e:
+        print("Error:", e)
+    
+    finally:
+        ## Terminate Connection
+        cursor.close()
+        connection.close()
+        print("MySQL connection closed")
+
 def print_tables():
     # The try, except, finally block in Python is all about handling errors safely and making sure resources are cleaned up
     try:
