@@ -2,67 +2,97 @@ import mysql.connector
 from mysql.connector import Error
 import os
 
-# The try, except, finally block in Python is all about handling errors safely and making sure resources are cleaned up
-try:
-    # Connect to MySQL
-    connection = mysql.connector.connect(
-        host="DB_HOST",
-        user="DB_USER",
-        password="DB_PASSWORD",
-        database="DB_NAME"
-    )
+## Credential Data
+db_host = "DB_HOST"
+db_user = "DB_USER"
+db_pass = "DB_PASSWORD"
+db_name = "DB_NAME"
 
-    if connection.is_connected():
-        print("Connected to MySQL")
-        # In Python’s MySQL libraries (like mysql-connector-python), a cursor is essentially your tool for interacting with the database
-        cursor = connection.cursor()
-        
-        ## Drop tables if exists
-        drop_table_query1 = """
-        DROP TABLE IF EXISTS USER
-        """
-        drop_table_query2 = """
-        DROP TABLE IF EXISTS GROUP_X
-        """
+def drop_tables():
+    # The try, except, finally block in Python is all about handling errors safely and making sure resources are cleaned up
+    try:
+        # Connect to MySQL
+        connection = mysql.connector.connect(
+            host=db_host,
+            user=db_user,
+            password=db_pass,
+            database=db_name
+        )
 
-        drop_table_query3 = """
-        DROP TABLE IF EXISTS MEMBER_LIST
-        """
-        
-        drop_table_query4 = """
-        DROP TABLE IF EXISTS POST
-        """
+        if connection.is_connected():
+            print("Connected to MySQL")
+            # In Python’s MySQL libraries (like mysql-connector-python), a cursor is essentially your tool for interacting with the database
+            cursor = connection.cursor()
+            
+            ## Drop tables if exists
+            drop_table_query1 = """
+            DROP TABLE IF EXISTS USER
+            """
+            drop_table_query2 = """
+            DROP TABLE IF EXISTS GROUP_X
+            """
 
-        drop_table_query5 = """
-        DROP TABLE IF EXISTS CREATION
-        """
-        
-        drop_table_query6 = """
-        DROP TABLE IF EXISTS BIKE_PART
-        """
+            drop_table_query3 = """
+            DROP TABLE IF EXISTS MEMBER_LIST
+            """
             
-        drop_table_query7 = """
-        DROP TABLE IF EXISTS STEERING_PART
-        """
+            drop_table_query4 = """
+            DROP TABLE IF EXISTS POST
+            """
+
+            drop_table_query5 = """
+            DROP TABLE IF EXISTS CREATION
+            """
             
-        drop_table_query8 = """
-        DROP TABLE IF EXISTS TIRE_PART
-        """
-            
-        drop_table_query9 = """
-        DROP TABLE IF EXISTS BIKE_CONTENTS
-        """
+            drop_table_query6 = """
+            DROP TABLE IF EXISTS BIKE_PART
+            """
                 
-        cursor.execute(drop_table_query9)
-        cursor.execute(drop_table_query8)
-        cursor.execute(drop_table_query7)
-        cursor.execute(drop_table_query6)
-        cursor.execute(drop_table_query5)
-        cursor.execute(drop_table_query4)
-        cursor.execute(drop_table_query3)
-        cursor.execute(drop_table_query2)
-        cursor.execute(drop_table_query1)
+            drop_table_query7 = """
+            DROP TABLE IF EXISTS STEERING_PART
+            """
+                
+            drop_table_query8 = """
+            DROP TABLE IF EXISTS TIRE_PART
+            """
+                
+            drop_table_query9 = """
+            DROP TABLE IF EXISTS BIKE_CONTENTS
+            """
+                    
+            cursor.execute(drop_table_query9)
+            cursor.execute(drop_table_query8)
+            cursor.execute(drop_table_query7)
+            cursor.execute(drop_table_query6)
+            cursor.execute(drop_table_query5)
+            cursor.execute(drop_table_query4)
+            cursor.execute(drop_table_query3)
+            cursor.execute(drop_table_query2)
+            cursor.execute(drop_table_query1)
+    except Error as e:
+        print("Error:", e)
+    
+    finally:
+        ## Terminate Connection
+        cursor.close()
+        connection.close()
+        print("MySQL connection closed")
         
+def create_tables():
+    try:
+        # Connect to MySQL
+        connection = mysql.connector.connect(
+            host=db_host,
+            user=db_user,
+            password=db_pass,
+            database=db_name
+        )
+
+        if connection.is_connected():
+            print("Connected to MySQL")
+            # In Python’s MySQL libraries (like mysql-connector-python), a cursor is essentially your tool for interacting with the database
+            cursor = connection.cursor()
+
         ## Creating Tables
 
         # The triple quotes (""" or ''') in Python are used for multi-line strings. 
@@ -177,6 +207,30 @@ try:
         print("Table 'Tire Parts' created successfully")
         cursor.execute(create_table_query9)
         print("Table 'Bike Contents' created successfully")
+        
+    except Error as e:
+        print("Error:", e)
+        
+    finally:
+        ## Terminate Connection
+        cursor.close()
+        connection.close()
+        print("MySQL connection closed")
+
+def insert_initial_data():
+    try:
+        # Connect to MySQL
+        connection = mysql.connector.connect(
+            host=db_host,
+            user=db_user,
+            password=db_pass,
+            database=db_name
+        )
+
+        if connection.is_connected():
+            print("Connected to MySQL")
+            # In Python’s MySQL libraries (like mysql-connector-python), a cursor is essentially your tool for interacting with the database
+            cursor = connection.cursor()
         
         ## Inserting Tables
     
@@ -369,6 +423,30 @@ try:
         connection.commit()  # Save all changes
 
         print(f"{cursor.rowcount} records inserted successfully")
+        
+    except Error as e:
+        print("Error:", e)
+            
+    finally:
+        ## Terminate Connection
+        cursor.close()
+        connection.close()
+        print("MySQL connection closed")
+
+def getAllPartsAcrossCreations():
+    try:
+        # Connect to MySQL
+        connection = mysql.connector.connect(
+            host=db_host,
+            user=db_user,
+            password=db_pass,
+            database=db_name
+        )
+
+        if connection.is_connected():
+            print("Connected to MySQL")
+            # In Python’s MySQL libraries (like mysql-connector-python), a cursor is essentially your tool for interacting with the database
+            cursor = connection.cursor()
 
         ## Queries
 
@@ -391,6 +469,29 @@ try:
             print(row)
         print("-" * 50)
 
+    except Error as e:
+        print("Error:", e)
+            
+    finally:
+        ## Terminate Connection
+        cursor.close()
+        connection.close()
+        print("MySQL connection closed")
+
+def getUserCreatedGroupCount():
+    try:
+        # Connect to MySQL
+        connection = mysql.connector.connect(
+            host=db_host,
+            user=db_user,
+            password=db_pass,
+            database=db_name
+        )
+
+        if connection.is_connected():
+            print("Connected to MySQL")
+            # In Python’s MySQL libraries (like mysql-connector-python), a cursor is essentially your tool for interacting with the database
+            cursor = connection.cursor()
         
         # Query 2
         print("All Created Groups:")
@@ -406,6 +507,29 @@ try:
             print(row)
         print("-" * 50)
 
+    except Error as e:
+        print("Error:", e)
+                
+    finally:
+        ## Terminate Connection
+        cursor.close()
+        connection.close()
+        print("MySQL connection closed")
+    
+def get26InchTireIDs():
+    try:
+        # Connect to MySQL
+        connection = mysql.connector.connect(
+            host=db_host,
+            user=db_user,
+            password=db_pass,
+            database=db_name
+        )
+
+        if connection.is_connected():
+            print("Connected to MySQL")
+            # In Python’s MySQL libraries (like mysql-connector-python), a cursor is essentially your tool for interacting with the database
+            cursor = connection.cursor()
         
         # Query 3
         print("Number of Tires with 26 inch width along with their ids: ")
@@ -429,7 +553,29 @@ try:
             print(row)
         print("-" * 50)
         
+    except Error as e:
+        print("Error:", e)
+                
+    finally:
+        ## Terminate Connection
+        cursor.close()
+        connection.close()
+        print("MySQL connection closed")
+    
+def getPopulatedGroups():
+    try:
+        # Connect to MySQL
+        connection = mysql.connector.connect(
+            host=db_host,
+            user=db_user,
+            password=db_pass,
+            database=db_name
+        )
 
+        if connection.is_connected():
+            print("Connected to MySQL")
+            # In Python’s MySQL libraries (like mysql-connector-python), a cursor is essentially your tool for interacting with the database
+            cursor = connection.cursor()
 
         # Query 4
         print("IDs of user groups with 2+ users: ")
@@ -447,6 +593,29 @@ try:
             print(row)
         print("-" * 50)
 
+    except Error as e:
+        print("Error:", e)
+                
+    finally:
+        ## Terminate Connection
+        cursor.close()
+        connection.close()
+        print("MySQL connection closed")
+
+def getUsersAndGroups():
+    try:
+        # Connect to MySQL
+        connection = mysql.connector.connect(
+            host=db_host,
+            user=db_user,
+            password=db_pass,
+            database=db_name
+        )
+
+        if connection.is_connected():
+            print("Connected to MySQL")
+            # In Python’s MySQL libraries (like mysql-connector-python), a cursor is essentially your tool for interacting with the database
+            cursor = connection.cursor()
         
         # Query 5
         print("Users and what groups they are a part of: ")
@@ -467,6 +636,30 @@ try:
 
         print("Finished SQL Queries")
         
+    except Error as e:
+        print("Error:", e)
+            
+    finally:
+        ## Terminate Connection
+        cursor.close()
+        connection.close()
+        print("MySQL connection closed")
+
+def updatePart34ToThreaded():
+    try:
+        # Connect to MySQL
+        connection = mysql.connector.connect(
+            host=db_host,
+            user=db_user,
+            password=db_pass,
+            database=db_name
+        )
+
+        if connection.is_connected():
+            print("Connected to MySQL")
+            # In Python’s MySQL libraries (like mysql-connector-python), a cursor is essentially your tool for interacting with the database
+            cursor = connection.cursor()
+
         ## Write Operation (UPDATE)
         
         # UPDATE query: updates steering part 34 to threaded
@@ -482,11 +675,11 @@ try:
 
         print(f"{cursor.rowcount} record(s) updated successfully")
     
+    except Error as e:
+        print("Error:", e)
+            
+    finally:
         ## Terminate Connection
-        
         cursor.close()
         connection.close()
         print("MySQL connection closed")
-
-except Error as e:
-    print("Error:", e)
